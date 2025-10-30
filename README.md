@@ -74,17 +74,8 @@ docker run -d --name n8n \
 
 ---
 
-## 五、Discord Level-1 认证
-1. **n8n 里新建 HTTP Request**  
-   - Method: POST  
-   - URL: `https://internal.users.n8n.cloud/webhook/discord-level1`  
-   - Body → JSON: `{"your_id": "你的DiscordID"}`  
-   - Settings → Proxy: `http://172.30.192.1:7890`  
-2. **Execute** → 返回 200 → 认证完成！
 
----
-
-## 六、日常维护 & 坑
+## 五、日常维护 & 坑
 | 场景 | 操作 |
 |---|---|
 | 关机/休眠 | Tunnel 断，外网无法访问；长期用保持笔记本联网 |
@@ -95,7 +86,7 @@ docker run -d --name n8n \
 
 ---
 
-## 七、一键命令合集（保存即用）
+## 六、一键命令合集（保存即用）
 ```bash
 # 1. 取 WinIP
 WinIP=$(ip route | awk '$1=="default"{print $3}')
@@ -113,7 +104,3 @@ docker run -d --name cloudflared --restart unless-stopped \
   tunnel --no-autoupdate run --token <token>
 ```
 
----
-
-> 把这份 Markdown 丢进 Obsidian / Notion / 语雀，**以后换电脑、帮同学、二次部署，10 分钟就能复现全套环境**。  
-> **有任何步骤报错，直接贴日志，我继续陪你冲！**
